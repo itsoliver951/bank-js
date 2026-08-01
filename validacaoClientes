@@ -1,0 +1,71 @@
+let clientes = []
+
+// C = criar cliente
+function criarCliente(nome, cidade, idade, cpf) {
+    let cliente = {
+        "nome": nome,
+        "cidade": cidade,
+        "idade": idade,
+        "CPF": cpf
+    }
+    if (cpf.length === 14 &&
+        cpf[3] === '.' &&
+        cpf[7] === '.' &&
+        cpf[11] === '-') {
+        clientes.push(cliente)
+    } else {
+        console.log("CPF inválido");
+    }
+}
+
+// R = listar clientes
+function listarClientes() {
+    clientes.forEach(function (cliente, indice) {
+        console.log(`${indice}: ${cliente.nome}, ${cliente.cidade}, ${cliente.idade} anos, CFP: ${cliente.CPF}`);
+    });
+}
+
+// U = atualizar cliente
+function atualizarCliente(indice, novoNome, novaCidade, novaIdade, novoCPF) {
+    if (indice >= 0 && indice < clientes.length) {
+        clientes[indice] = {
+            "nome": novoNome,
+            "cidade": novaCidade,
+            "idade": novaIdade,
+            "CPF": novoCPF
+        };
+    } else {
+        console.log("Cliente não encontrado.");
+    }
+}
+
+//
+function deletarCliente(indice) {
+    if (indice >= 0 && indice < clientes.length) {
+        clientes.splice(indice, 1); 
+    } else {
+        console.log("Cliente não encontrado.");
+    }
+}   
+
+// Testando o CRUD - CPF inválido
+criarCliente("Maria", "Rio de Janeiro", 30, "987654.321-00")
+criarCliente("José", "Rio de Janeiro", 30, "987654.32100") 
+
+// Testando o CRUD - CPF válido
+criarCliente("Mariana", "São Paulo", 28, "123.456.789-00")  
+criarCliente("João", "Recife", 35, "987.654.321-00")
+criarCliente("Carlos", "Brasília", 40, "111.222.333-44")
+criarCliente("Ana", "Salvador", 25, "555.666.777-88")
+
+console.log("Lista atualizada 1 (4 nomes na lista): ")
+listarClientes()
+
+atualizarCliente(0, "José da Silva", "Belo Horizonte", 32, "987.654.321-00")
+
+console.log("Lista atualizada 2 (Atualizada com nome do José): ")
+listarClientes()
+
+console.log("Lista final: ")
+deletarCliente(0)
+listarClientes()
