@@ -28,8 +28,8 @@ for(let i = 0; i < nomes.length;i++) {
     }
 }
 
-let nome = "Matheus"
-
-function adicionar () {
-    nomes = nomes + nome
+function adicionar (nome) {
+    nomes.push(nome)
 }
+
+adicionar("Matheus")
